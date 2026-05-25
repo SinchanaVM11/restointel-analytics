@@ -1,0 +1,11 @@
+{
+  "name": "restaurant-intelligence-platform",
+  "version": "1.0.0",
+  "description": "Premium Dark-themed Restaurant Analytics Dashboard in Looker Studio style",
+  "scripts": {
+    "dev": "npx -y http-server -p 8080 -c-1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}

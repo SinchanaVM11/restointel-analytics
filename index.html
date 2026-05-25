@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RestoIntel // Executive Intelligence & Restaurant Analytics Platform</title>
+  <meta name="description" content="Premium Minimalist Light-themed BI Dashboard for Restaurant Management.">
+  <link rel="stylesheet" href="index.css">
+  
+  <!-- CDNs for PapaParse and Chart.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  
+  <div class="dashboard-container">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <div class="brand">
+          <div class="brand-logo">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 18a3.75 3.75 0 0 0 .495-7.467 5.99 5.99 0 0 0-1.925 3.546 5.974 5.974 0 0 1-2.133-1A3.75 3.75 0 0 0 12 18Z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 12a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0Z" />
+            </svg>
+          </div>
+          <span class="brand-name">RestoIntel</span>
+        </div>
+        
+        <nav>
+          <ul class="nav-menu">
+            <li class="nav-item active" id="nav-overview">
+              <a href="#">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z" />
+                </svg>
+                <span>Overview</span>
+              </a>
+            </li>
+            <li class="nav-item" id="nav-revenue">
+              <a href="#">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M12 16V5" />
+                </svg>
+                <span>Revenues</span>
+              </a>
+            </li>
+            <li class="nav-item" id="nav-payment">
+              <a href="#">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25v10.5A2.25 2.25 0 004.5 19.5z" />
+                </svg>
+                <span>Payments</span>
+              </a>
+            </li>
+            <li class="nav-item" id="nav-operations">
+              <a href="#">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                </svg>
+                <span>Operations</span>
+              </a>
+            </li>
+            <li class="nav-item" id="nav-ratings">
+              <a href="#">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.907c.961 0 1.359 1.248.584 1.813l-3.974 2.88a1 1 0 00-.364 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.88a1 1 0 00-1.176 0l-3.976 2.88c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.364-1.118l-3.974-2.88c-.775-.565-.377-1.813.584-1.813h4.907a1 1 0 00.95-.69l1.519-4.674z" />
+                </svg>
+                <span>CSAT Ratings</span>
+              </a>
+            </li>
+            <li class="nav-item" id="nav-loyalty">
+              <a href="#">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 8.25L21 12m0 0l-3.75 3.75M21 12H3" />
+                </svg>
+                <span>Loyalty Program</span>
+              </a>
+            </li>
+            <li class="nav-item" id="nav-churn">
+              <a href="#">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M20.25 14.15v4.25c0 .414-.336.75-.75.75H4.5a.75.75 0 01-.75-.75V5.25c0-.414.336-.75.75-.75h4.25m4 0h6c.414 0 .75.336.75.75v6m-9.75 3.75l9.75-9.75" />
+                </svg>
+                <span>Attrition Churn</span>
+              </a>
+            </li>
+            <li class="nav-item" id="nav-demographics">
+              <a href="#">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07" />
+                </svg>
+                <span>Demographics</span>
+              </a>
+            </li>
+            <li class="nav-item" id="nav-sandbox">
+              <a href="#">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+                <span>Sandbox</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+      
+      <div class="sidebar-footer">
+        <div class="avatar">BI</div>
+        <div class="user-info">
+          <span class="user-name">Executive Panel</span>
+          <span class="user-role">Administrator</span>
+        </div>
+      </div>
+    </aside>
+    
+    <!-- Main Scrollable Dashboard Content -->
+    <main class="dashboard-main">
+      
+      <!-- Top Header & Filter Slicers -->
+      <header class="dashboard-header">
+        <div class="header-title-area">
+          <h2>RestoIntel Platform Workbook</h2>
+          <div class="header-meta-row">
+            <div class="meta-badge">
+              <span class="pulsing-dot"></span>
+              <span>System: Active</span>
+            </div>
+            <div class="meta-badge">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width:10px;height:10px;">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M20.25 6.375c0 2.278-3.694 4.125-8.25 4.125S3.75 8.653 3.75 6.375" />
+              </svg>
+              <span>6 Data Tables</span>
+            </div>
+            <div class="meta-badge">
+              <span id="sync-timestamp">Syncing local CSV sources...</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Filters Bar -->
+        <div class="filter-bar">
+          <div class="filter-group">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25" />
+            </svg>
+            <input type="date" class="filter-date" id="filter-date-start" value="2025-08-01" min="2023-01-01" max="2026-12-31">
+            <span style="font-size: 0.7rem; color: var(--text-muted); margin: 0 0.1rem;">to</span>
+            <input type="date" class="filter-date" id="filter-date-end" value="2025-08-31" min="2023-01-01" max="2026-12-31">
+          </div>
+          
+          <div class="filter-group">
+            <select class="filter-select" id="filter-restaurant">
+              <option value="ALL">All Brands</option>
+              <option value="Burger King">Burger King</option>
+              <option value="KFC">KFC</option>
+              <option value="McDonald's">McDonald's</option>
+              <option value="Pizza Hut">Pizza Hut</option>
+              <option value="Subway">Subway</option>
+            </select>
+          </div>
+          
+          <div class="filter-group">
+            <select class="filter-select" id="filter-city">
+              <option value="ALL">All Regions</option>
+              <option value="Islamabad">Islamabad</option>
+              <option value="Karachi">Karachi</option>
+              <option value="Lahore">Lahore</option>
+              <option value="Multan">Multan</option>
+              <option value="Peshawar">Peshawar</option>
+            </select>
+          </div>
+          
+          <div class="filter-group">
+            <select class="filter-select" id="filter-payment">
+              <option value="ALL">All Payments</option>
+              <option value="Card">Card</option>
+              <option value="Cash">Cash</option>
+              <option value="Wallet">Wallet</option>
+            </select>
+          </div>
+          
+          <button class="reset-filter-btn" id="btn-reset-filters">
+            <span>Reset</span>
+          </button>
+        </div>
+      </header>
+      
+      <!-- Active Filters Display Tags -->
+      <div class="active-filters-display" id="active-filters-list"></div>
+      
+      <!-- ============================================== -->
+      <!-- SHEET 1: EXECUTIVE OVERVIEW (LANDING) -->
+      <!-- ============================================== -->
+      <div id="tab-content-overview" class="tab-page">
+        <section class="overview-intro-grid" style="margin-bottom: 1rem;">
+          <div class="overview-intro-card">
+            <span class="overview-welcome">Platform Dashboard</span>
+            <div class="overview-title">
+              <h3>Enterprise Performance Overview</h3>
+            </div>
+            <p class="overview-desc">
+              RestoIntel maps customer metrics across active city grids. Adjust filters at the top to isolate data in real-time.
+            </p>
+          </div>
+          
+          <div class="overview-digest-card">
+            <div class="overview-digest-header">
+              <h4 style="font-size: 0.85rem; font-weight:700;">Executive Performance Summary</h4>
+              <span class="digest-tag">Real-Time</span>
+            </div>
+            <div class="digest-grid">
+              <div class="digest-item">
+                <div class="digest-icon" style="color:var(--accent-color);"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12" /></svg></div>
+                <div class="digest-details">
+                  <span class="digest-label">Revenue Status</span>
+                  <span class="digest-text" id="overview-revenue-status">Generating aggregates...</span>
+                </div>
+              </div>
+              
+              <div class="digest-item">
+                <div class="digest-icon" style="color:var(--success-color);"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4" /></svg></div>
+                <div class="digest-details">
+                  <span class="digest-label">Fulfillment Status</span>
+                  <span class="digest-text" id="overview-ops-status">Computing fleet speeds...</span>
+                </div>
+              </div>
+              
+              <div class="digest-item">
+                <div class="digest-icon" style="color:var(--warning-color);"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927" /></svg></div>
+                <div class="digest-details">
+                  <span class="digest-label">CSAT Ratings Status</span>
+                  <span class="digest-text" id="overview-ratings-status">Compiling customer audits...</span>
+                </div>
+              </div>
+              
+              <div class="digest-item">
+                <div class="digest-icon" style="color:var(--error-color);"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7.5v3" /></svg></div>
+                <div class="digest-details">
+                  <span class="digest-label">Customer Attrition</span>
+                  <span class="digest-text" id="overview-churn-status">Tracking customer churn...</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        
+        <section class="kpi-grid" style="margin-bottom: 1rem;">
+          <div class="kpi-card">
+            <div class="kpi-header">
+              <span class="kpi-title">Gross Revenue</span>
+              <div class="kpi-icon-container" style="color:var(--accent-color);"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2" /></svg></div>
+            </div>
+            <div class="kpi-body">
+              <div class="kpi-value-container">
+                <span class="kpi-value" id="overview-kpi-revenue">$0.00</span>
+                <span class="kpi-trend trend-up"><span>Total Sales</span></span>
+              </div>
+              <canvas class="kpi-sparkline" id="overview-sparkline-revenue"></canvas>
+            </div>
+          </div>
+          
+          <div class="kpi-card">
+            <div class="kpi-header">
+              <span class="kpi-title">Operational Orders</span>
+              <div class="kpi-icon-container" style="color:var(--success-color);"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7" /></svg></div>
+            </div>
+            <div class="kpi-body">
+              <div class="kpi-value-container">
+                <span class="kpi-value" id="overview-kpi-orders">0</span>
+                <span class="kpi-trend trend-up"><span>Placed Orders</span></span>
+              </div>
+              <canvas class="kpi-sparkline" id="overview-sparkline-orders"></canvas>
+            </div>
+          </div>
+          
+          <div class="kpi-card">
+            <div class="kpi-header">
+              <span class="kpi-title">Average CSAT Star Score</span>
+              <div class="kpi-icon-container" style="color:var(--warning-color);"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927" /></svg></div>
+            </div>
+            <div class="kpi-body">
+              <div class="kpi-value-container">
+                <span class="kpi-value" id="overview-kpi-ratings">0.0 / 5</span>
+                <span class="kpi-trend trend-stable"><span>Customer Satisfaction</span></span>
+              </div>
+              <canvas class="kpi-sparkline" id="overview-sparkline-ratings"></canvas>
+            </div>
+          </div>
+        </section>
+        
+        <section class="charts-grid-row">
+          <div class="chart-card col-12">
+            <div class="chart-header">
+              <div class="chart-title-area">
+                <h3 class="chart-title">Revenue vs Churn Rate Benchmark</h3>
+                <span class="chart-subtitle">Direct brand comparison of absolute sales vs loyalty leaks</span>
+              </div>
+            </div>
+            <div class="chart-body">
+              <canvas id="chart-overview-benchmark"></canvas>
+            </div>
+            <p class="chart-description-liner">Correlates gross sales per brand against customer attrition rates to pinpoint profitable brands leaking members.</p>
+          </div>
+        </section>
+      </div>
+      
+      <!-- ============================================== -->
+      <!-- SHEET 2: REVENUES -->
+      <!-- ============================================== -->
+      <div id="tab-content-revenue" class="tab-page" style="display: none;">
+        <section class="kpi-grid" style="margin-bottom: 1rem;">
+          <div class="kpi-card">
+            <div class="kpi-header">
+              <span class="kpi-title">Gross Revenue</span>
+              <div class="kpi-icon-container" style="color:var(--accent-color);"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2" /></svg></div>
+            </div>
+            <div class="kpi-body">
+              <div class="kpi-value-container">
+                <span class="kpi-value" id="rev-kpi-revenue">$0.00</span>
+                <span class="kpi-trend trend-up"><span>Total Sales</span></span>
+              </div>
+              <canvas class="kpi-sparkline" id="rev-sparkline-revenue"></canvas>
+            </div>
+          </div>
+          
+          <div class="kpi-card">
+            <div class="kpi-header">
+              <span class="kpi-title">Average Order Value (AOV)</span>
+              <div class="kpi-icon-container" style="color:var(--accent-color);"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7" /></svg></div>
+            </div>
+            <div class="kpi-body">
+              <div class="kpi-value-container">
+                <span class="kpi-value" id="rev-kpi-aov">$0.00</span>
+                <span class="kpi-trend trend-up"><span>AOV Ticket</span></span>
+              </div>
+              <canvas class="kpi-sparkline" id="rev-sparkline-aov"></canvas>
+            </div>
+          </div>
+        </section>
+        
+        <section class="charts-grid-row">
+          <div class="chart-card col-6">
+            <div class="chart-header">
+              <div class="chart-title-area">
+                <h3 class="chart-title">Gross Revenue by Brand</h3>
+                <span class="chart-subtitle">Gross margins generated per restaurant chain</span>
+              </div>
+            </div>
+            <div class="chart-body">
+              <canvas id="chart-revenue-restaurants"></canvas>
+            </div>
+            <p class="chart-description-liner">Ranks restaurant chains by gross revenue; click any bar to isolate regional sales and payment flows.</p>
+          </div>
+          
+          <div class="chart-card col-6">
+            <div class="chart-header">
+              <div class="chart-title-area">
+                <h3 class="chart-title">Gross Revenue Over Time</h3>
+                <span class="chart-subtitle">Timeline chart of daily gross revenues</span>
+              </div>
+            </div>
+            <div class="chart-body">
+              <canvas id="chart-revenue-timeline"></canvas>
+            </div>
+            <p class="chart-description-liner">Tracks daily sales trends over the month to identify peak order spikes and transaction velocity.</p>
+          </div>
+        </section>
+      </div>
+      
+      <!-- ============================================== -->
+      <!-- SHEET 3: PAYMENTS -->
+      <!-- ============================================== -->
+      <div id="tab-content-payment" class="tab-page" style="display: none;">
+        <section class="kpi-grid" style="margin-bottom: 1rem;">
+          <div class="kpi-card">
+            <div class="kpi-header">
+              <span class="kpi-title">Card Volume</span>
+              <div class="kpi-icon-container" style="color:var(--purple-color);"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 8.25h19.5" /></svg></div>
+            </div>
+            <div class="kpi-body">
+              <div class="kpi-value-container">
+                <span class="kpi-value" id="pay-kpi-card">$0.00</span>
+                <span class="kpi-trend trend-up"><span>Card Swipes</span></span>
+              </div>
+              <canvas class="kpi-sparkline" id="pay-sparkline-card"></canvas>
+            </div>
+          </div>
+          
+          <div class="kpi-card">
+            <div class="kpi-header">
+              <span class="kpi-title">Cash Volume</span>
+              <div class="kpi-icon-container" style="color:var(--purple-color);"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12" /></svg></div>
+            </div>
+            <div class="kpi-body">
+              <div class="kpi-value-container">
+                <span class="kpi-value" id="pay-kpi-cash">$0.00</span>
+                <span class="kpi-trend trend-stable"><span>Cash on Delivery</span></span>
+              </div>
+              <canvas class="kpi-sparkline" id="pay-sparkline-cash"></canvas>
+            </div>
+          </div>
+          
+          <div class="kpi-card">
+            <div class="kpi-header">
+              <span class="kpi-title">Digital Wallet Volume</span>
+              <div class="kpi-icon-container" style="color:var(--purple-color);"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 1.5H8.25" /></svg></div>
+            </div>
+            <div class="kpi-body">
+              <div class="kpi-value-container">
+                <span class="kpi-value" id="pay-kpi-wallet">$0.00</span>
+                <span class="kpi-trend trend-up"><span>Mobile Billing</span></span>
+              </div>
+              <canvas class="kpi-sparkline" id="pay-sparkline-wallet"></canvas>
+            </div>
+          </div>
+        </section>
+        
+        <section class="charts-grid-row">
+          <div class="chart-card col-6">
+            <div class="chart-header">
+              <div class="chart-title-area">
+                <h3 class="chart-title">Global Payment Method Share</h3>
+                <span class="chart-subtitle">Donut breakdown of payment channels</span>
+              </div>
+            </div>
+            <div class="chart-body">
+              <canvas id="chart-revenue-payments"></canvas>
+            </div>
+            <p class="chart-description-liner">Breakdown of transaction values, highlighting digital wallet growth against card and cash billing channels.</p>
+          </div>
+          
+          <div class="chart-card col-6">
+            <div class="chart-header">
+              <div class="chart-title-area">
+                <h3 class="chart-title">Payment Method Preference by Region</h3>
+                <span class="chart-subtitle">Grouped column chart comparing region-wide channels</span>
+              </div>
+            </div>
+            <div class="chart-body">
+              <canvas id="chart-payment-city-grouped"></canvas>
+            </div>
+            <p class="chart-description-liner">Geographic payment breakdown; Multan displays high cash dominance (58%) while Lahore leads card swipes (45%).</p>
+          </div>
+        </section>
+      </div>
+      
+      <!-- ============================================== -->
+      <!-- SHEET 4: OPERATIONS -->
+      <!-- ============================================== -->
+      <div id="tab-content-operations" class="tab-page" style="display: none;">
+        <section class="kpi-grid" style="margin-bottom: 1rem;">
+          <div class="kpi-card">
+            <div class="kpi-header">
+              <span class="kpi-title">Operational Placed Orders</span>
+              <div class="kpi-icon-container" style="color:var(--success-color);"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7" /></svg></div>
+            </div>
+            <div class="kpi-body">
+              <div class="kpi-value-container">
+                <span class="kpi-value" id="ops-kpi-orders">0</span>
+                <span class="kpi-trend trend-up"><span>Placed Orders</span></span>
+              </div>
+              <canvas class="kpi-sparkline" id="ops-sparkline-orders"></canvas>
+            </div>
+          </div>
+          
+          <div class="kpi-card">
+            <div class="kpi-header">
+              <span class="kpi-title">Order Cancellation Rate</span>
+              <div class="kpi-icon-container" style="color:var(--error-color);"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2" /></svg></div>
+            </div>
+            <div class="kpi-body">
+              <div class="kpi-value-container">
+                <span class="kpi-value" id="ops-kpi-cancellation">0.0%</span>
+                <span class="kpi-trend trend-down" id="ops-kpi-cancellation-trend"><span>Cancellation SLA</span></span>
+              </div>
+              <canvas class="kpi-sparkline" id="ops-sparkline-cancellation"></canvas>
+            </div>
+          </div>
+          
+          <div class="kpi-card">
+            <div class="kpi-header">
+              <span class="kpi-title">On-Time Performance Rate</span>
+              <div class="kpi-icon-container" style="color:var(--success-color);"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6" /></svg></div>
+            </div>
+            <div class="kpi-body">
+              <div class="kpi-value-container">
+                <span class="kpi-value" id="ops-kpi-ontime">0.0%</span>
+                <span class="kpi-trend trend-up"><span>On-Time SLA</span></span>
+              </div>
+              <canvas class="kpi-sparkline" id="ops-sparkline-ontime"></canvas>
+            </div>
+          </div>
+        </section>
+        
+        <section class="charts-grid-row">
+          <div class="chart-card col-6">
+            <div class="chart-header">
+              <div class="chart-title-area">
+                <h3 class="chart-title">Fulfillment Ratio Breakdown</h3>
+                <span class="chart-subtitle">Delivered vs Cancelled volume counts per brand</span>
+              </div>
+            </div>
+            <div class="chart-body">
+              <canvas id="chart-operations-page"></canvas>
+            </div>
+            <p class="chart-description-liner">Compares delivered count against cancellations; Subway displays an elevated cancel rate (34%) in Peshawar.</p>
+          </div>
+          
+          <div class="chart-card col-6">
+            <div class="chart-header">
+              <div class="chart-title-area">
+                <h3 class="chart-title">On-Time Delivery SLA Gauge</h3>
+                <span class="chart-subtitle">Aggregate dispatch speed index</span>
+              </div>
+            </div>
+            <div class="chart-body">
+              <div class="gauge-chart-container">
+                <canvas id="chart-delivery-gauge-ops"></canvas>
+                <div class="gauge-center-text">
+                  <span class="gauge-value" id="gauge-delivery-value-ops">0%</span>
+                  <span class="gauge-label">On-Time</span>
+                </div>
+              </div>
+            </div>
+            <p class="chart-description-liner">Measures fleet delivery times; global average stands at 34% with Pizza Hut leading logistics speed.</p>
+          </div>
+        </section>
+      </div>
+      
+      <!-- ============================================== -->
+      <!-- SHEET 5: CSAT RATINGS -->
+      <!-- ============================================== -->
+      <div id="tab-content-ratings" class="tab-page" style="display: none;">
+        <section class="kpi-grid" style="margin-bottom: 1rem;">
+          <div class="kpi-card">
+            <div class="kpi-header">
+              <span class="kpi-title">Average CSAT Star Score</span>
+              <div class="kpi-icon-container" style="color:var(--warning-color);"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927" /></svg></div>
+            </div>
+            <div class="kpi-body">
+              <div class="kpi-value-container">
+                <span class="kpi-value" id="ratings-kpi-rating">0.0 / 5</span>
+                <span class="kpi-trend trend-stable"><span>Star CSAT Average</span></span>
+              </div>
+              <canvas class="kpi-sparkline" id="ratings-sparkline-rating"></canvas>
+            </div>
+          </div>
+          
+          <div class="kpi-card">
+            <div class="kpi-header">
+              <span class="kpi-title">Verified Reviews Count</span>
+              <div class="kpi-icon-container" style="color:var(--warning-color);"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2" /></svg></div>
+            </div>
+            <div class="kpi-body">
+              <div class="kpi-value-container">
+                <span class="kpi-value" id="ratings-kpi-orders">0</span>
+                <span class="kpi-trend trend-up"><span>Verified Audits</span></span>
+              </div>
+              <canvas class="kpi-sparkline" id="ratings-sparkline-orders"></canvas>
+            </div>
+          </div>
+        </section>
+        
+        <section class="charts-grid-row">
+          <div class="chart-card col-6">
+            <div class="chart-header">
+              <div class="chart-title-area">
+                <h3 class="chart-title">Global Customer Satisfaction (CSAT)</h3>
+                <span class="chart-subtitle">Aggregate quality review gauge</span>
+              </div>
+            </div>
+            <div class="chart-body">
+              <div class="gauge-chart-container">
+                <canvas id="chart-rating-gauge-ratings"></canvas>
+                <div class="gauge-center-text">
+                  <span class="gauge-value" id="gauge-rating-value-ratings">0.0</span>
+                  <span class="gauge-label">Score</span>
+                </div>
+              </div>
+            </div>
+            <p class="chart-description-liner">Verified customer satisfaction star score index; global average stands at 3.5 out of 5.0.</p>
+          </div>
+          
+          <div class="chart-card col-6">
+            <div class="chart-header">
+              <div class="chart-title-area">
+                <h3 class="chart-title">Average CSAT Star Score by Brand</h3>
+                <span class="chart-subtitle">Comparison rating scorecard rankings</span>
+              </div>
+            </div>
+            <div class="chart-body">
+              <canvas id="chart-rating-brand-bar"></canvas>
+            </div>
+            <p class="chart-description-liner">CSAT average rating by brand; Pizza Hut leads at 5.0 stars while Subway shows quality concerns at 1.0 stars.</p>
+          </div>
+        </section>
+      </div>
+      
+      <!-- ============================================== -->
+      <!-- SHEET 6: LOYALTY PROGRAM -->
+      <!-- ============================================== -->
+      <div id="tab-content-loyalty" class="tab-page" style="display: none;">
+        <section class="kpi-grid" style="margin-bottom: 1rem;">
+          <div class="kpi-card">
+            <div class="kpi-header">
+              <span class="kpi-title">Average Loyalty points</span>
+              <div class="kpi-icon-container" style="color:var(--accent-color);"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 18.75h-9" /></svg></div>
+            </div>
+            <div class="kpi-body">
+              <div class="kpi-value-container">
+                <span class="kpi-value" id="loy-kpi-loyalty">0</span>
+                <span class="kpi-trend trend-up"><span>Loyalty Points</span></span>
+              </div>
+              <canvas class="kpi-sparkline" id="loy-sparkline-loyalty"></canvas>
+            </div>
+          </div>
+          
+          <div class="kpi-card">
+            <div class="kpi-header">
+              <span class="kpi-title">Active Loyalty Members</span>
+              <div class="kpi-icon-container" style="color:var(--accent-color);"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128" /></svg></div>
+            </div>
+            <div class="kpi-body">
+              <div class="kpi-value-container">
+                <span class="kpi-value" id="loy-kpi-customers">0</span>
+                <span class="kpi-trend trend-up"><span>Active Members</span></span>
+              </div>
+              <canvas class="kpi-sparkline" id="loy-sparkline-customers"></canvas>
+            </div>
+          </div>
+        </section>
+        
+        <section class="charts-grid-row">
+          <div class="chart-card col-6">
+            <div class="chart-header">
+              <div class="chart-title-area">
+                <h3 class="chart-title">Customer Distribution & Score by Loyalty Tier</h3>
+                <span class="chart-subtitle">Compiling client counts against average points per tier</span>
+              </div>
+            </div>
+            <div class="chart-body">
+              <canvas id="chart-loyalty-page"></canvas>
+            </div>
+            <p class="chart-description-liner">Compares tier member counts against average loyalty points; Gold members hold our highest points average (401 pts).</p>
+          </div>
+          
+          <div class="chart-card col-6">
+            <div class="chart-header">
+              <div class="chart-title-area">
+                <h3 class="chart-title">Average Loyalty Points by Age & Gender Cohort</h3>
+                <span class="chart-subtitle">Grouped column chart comparing demographic scores</span>
+              </div>
+            </div>
+            <div class="chart-body">
+              <canvas id="chart-loyalty-demographics-bar"></canvas>
+            </div>
+            <p class="chart-description-liner">Loyalty points split by age and gender; Seniors show the highest enrollment across both genders.</p>
+          </div>
+        </section>
+      </div>
+      
+      <!-- ============================================== -->
+      <!-- SHEET 7: ATTRITION CHURN -->
+      <!-- ============================================== -->
+      <div id="tab-content-churn" class="tab-page" style="display: none;">
+        <section class="kpi-grid" style="margin-bottom: 1rem;">
+          <div class="kpi-card">
+            <div class="kpi-header">
+              <span class="kpi-title">Average Churn Rate</span>
+              <div class="kpi-icon-container" style="color:var(--error-color);"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7.5v3" /></svg></div>
+            </div>
+            <div class="kpi-body">
+              <div class="kpi-value-container">
+                <span class="kpi-value" id="churn-kpi-churn">0.0%</span>
+                <span class="kpi-trend trend-down"><span>Inactive Customer Attrition</span></span>
+              </div>
+              <canvas class="kpi-sparkline" id="churn-sparkline-churn"></canvas>
+            </div>
+          </div>
+          
+          <div class="kpi-card">
+            <div class="kpi-header">
+              <span class="kpi-title">Total Active Clients</span>
+              <div class="kpi-icon-container" style="color:var(--error-color);"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128" /></svg></div>
+            </div>
+            <div class="kpi-body">
+              <div class="kpi-value-container">
+                <span class="kpi-value" id="churn-kpi-customers">0</span>
+                <span class="kpi-trend trend-up"><span>Tracked clients</span></span>
+              </div>
+              <canvas class="kpi-sparkline" id="churn-sparkline-customers"></canvas>
+            </div>
+          </div>
+        </section>
+        
+        <section class="charts-grid-row">
+          <div class="chart-card col-6">
+            <div class="chart-header">
+              <div class="chart-title-area">
+                <h3 class="chart-title">Customer Churn Rate Matrix Heatmap</h3>
+                <span class="chart-subtitle">Average attrition rate percentage sliced by City and Age Group</span>
+              </div>
+            </div>
+            <div class="chart-body" id="churn-heatmap-body-page">
+              <!-- Injected dynamically -->
+            </div>
+            <p class="chart-description-liner">Attrition matrix by city and age segment; Senior groups across all cities show high attrition rates exceeding 51%.</p>
+          </div>
+          
+          <div class="chart-card col-6">
+            <div class="chart-header">
+              <div class="chart-title-area">
+                <h3 class="chart-title">Total Churned Customer Count by Age Segment</h3>
+                <span class="chart-subtitle">Absolute count breakdown of inactive accounts</span>
+              </div>
+            </div>
+            <div class="chart-body">
+              <canvas id="chart-churn-age-donut"></canvas>
+            </div>
+            <p class="chart-description-liner">Absolute counts of inactive customer accounts, highlighting that Adults drive our largest loss volume.</p>
+          </div>
+        </section>
+      </div>
+      
+      <!-- ============================================== -->
+      <!-- SHEET 8: DEMOGRAPHICS -->
+      <!-- ============================================== -->
+      <div id="tab-content-demographics" class="tab-page" style="display: none;">
+        <section class="kpi-grid" style="margin-bottom: 1rem;">
+          <div class="kpi-card">
+            <div class="kpi-header">
+              <span class="kpi-title">Active Database Customers</span>
+              <div class="kpi-icon-container" style="color:var(--accent-color);"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128" /></svg></div>
+            </div>
+            <div class="kpi-body">
+              <div class="kpi-value-container">
+                <span class="kpi-value" id="demo-kpi-customers">0</span>
+                <span class="kpi-trend trend-up"><span>Registered Profiles</span></span>
+              </div>
+              <canvas class="kpi-sparkline" id="demo-sparkline-customers"></canvas>
+            </div>
+          </div>
+          
+          <div class="kpi-card">
+            <div class="kpi-header">
+              <span class="kpi-title">Spender Ticket Size Average</span>
+              <div class="kpi-icon-container" style="color:var(--accent-color);"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895" /></svg></div>
+            </div>
+            <div class="kpi-body">
+              <div class="kpi-value-container">
+                <span class="kpi-value" id="demo-kpi-ticket">$0.00</span>
+                <span class="kpi-trend trend-up"><span>Global Ticket Average</span></span>
+              </div>
+              <canvas class="kpi-sparkline" id="demo-sparkline-ticket"></canvas>
+            </div>
+          </div>
+        </section>
+        
+        <section class="charts-grid-row">
+          <div class="chart-card col-6">
+            <div class="chart-header">
+              <div class="chart-title-area">
+                <h3 class="chart-title">Customer Distribution by Age and Gender</h3>
+                <span class="chart-subtitle">Direct volumetric cohort breakdown</span>
+              </div>
+            </div>
+            <div class="chart-body">
+              <canvas id="chart-demo-distribution"></canvas>
+            </div>
+            <p class="chart-description-liner">Volumetric split of our active customer database divided across age cohorts and gender segments.</p>
+          </div>
+          
+          <div class="chart-card col-6">
+            <div class="chart-header">
+              <div class="chart-title-area">
+                <h3 class="chart-title">Average Order Value (AOV) by Gender</h3>
+                <span class="chart-subtitle">Customer segment spending comparison</span>
+              </div>
+            </div>
+            <div class="chart-body">
+              <canvas id="chart-demo-gender-aov"></canvas>
+            </div>
+            <p class="chart-description-liner">Average order ticket size compared between Male and Female segments, showing highly balanced purchasing power.</p>
+          </div>
+        </section>
+      </div>
+      
+      <!-- ============================================== -->
+      <!-- SHEET 9: SANDBOX -->
+      <!-- ============================================== -->
+      <div id="tab-content-sandbox" class="tab-page" style="display: none;">
+        <section class="bi-table-container">
+          <div class="chart-header" style="flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem;">
+            <div class="chart-title-area">
+              <h3 class="chart-title" style="font-size: 1.15rem;">BI Data Sandbox & Search Explorer</h3>
+              <span class="chart-subtitle">Instant multi-source query sandbox. Filter, search, and audit raw records live.</span>
+            </div>
+            
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center;">
+              <div class="sandbox-search-container">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+                <input type="text" class="sandbox-input" id="sandbox-search" placeholder="Search by brand or city clean...">
+              </div>
+              
+              <div class="filter-group">
+                <select class="filter-select" id="sandbox-metric-filter" style="width: 140px;">
+                  <option value="ALL">All KPIs</option>
+                  <option value="revenue">Financial KPIs</option>
+                  <option value="ops">Logistical KPIs</option>
+                  <option value="loyalty">Loyalty KPIs</option>
+                  <option value="churn">Churn KPIs</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          
+          <table class="bi-table">
+            <thead>
+              <tr id="sandbox-table-header">
+                <!-- Injected dynamically in JS -->
+              </tr>
+            </thead>
+            <tbody id="table-sandbox-body">
+              <!-- Injected dynamically in JS -->
+            </tbody>
+          </table>
+        </section>
+      </div>
+      
+    </main>
+    
+  </div>
+  
+  <!-- Dashboard Engine Logic -->
+  <script src="index.js"></script>
+</body>
+</html>
